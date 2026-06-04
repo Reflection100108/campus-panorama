@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>全景占位图生成器</title>
+<style>
+body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+h2 { color: #333; }
+a { font-size: 16px; margin: 10px 0; display: inline-block; }
+.preview { width: 512px; height: 256px; border: 1px solid #ccc; border-radius: 8px; margin: 8px 0; background-size: cover; background-position: center; }
+.scene-block { margin: 20px 0; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+<h2>📸 全景占位图生成器</h2>
+<p>点击下方链接下载测试全景图，保存到项目的 <code>assets/</code> 文件夹中。</p>
+<p style="color:#d9534f;font-weight:bold;">⚠️ 实际使用时，请将这些占位图替换为你在作业2和作业3中制作的真实360全景图！</p>
+<div id="canvases"></div>
+<script>
+const colors = [
+    { name: 'scene01', bg: '#4a90d9', label: '行政楼', ground: '#3a7bc8' },
+    { name: 'scene02', bg: '#5cb85c', label: '图书馆', ground: '#4ca84c' },
+    { name: 'scene03', bg: '#f0ad4e', label: '综合楼', ground: '#e09d3e' },
+    { name: 'scene04', bg: '#d9534f', label: '教学楼', ground: '#c9433f' },
+    { name: 'scene05', bg: '#9b59b6', label: '三鉴湖', ground: '#8b49a6' }
+];
+
+const container = document.getElementById('canvases');
+colors.forEach(c => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 2048;
+    canvas.height = 1024;
+    const ctx = canvas.getContext('2d');
+
+    // 天空渐变
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 512);
+    skyGrad.addColorStop(0, '#87CEEB');
+    skyGrad.addColorStop(1, c.bg);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, 2048, 512);
+
+    // 地面渐变
+    const groundGrad = ctx.createLinearGradient(0, 512, 0, 1024);
+    groundGrad.addColorStop(0, c.ground);
+    groundGrad.addColorStop(1, '#2d2d2d');
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(0, 512, 2048, 512);
+
+    // 透视网格线
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < 2048; x += 128) {
+        ctx.beginPath(); ctx.moveTo(x, 512); ctx.lineTo(x, 1024); ctx.stroke();
+    }
+    for (let y = 512; y < 1024; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(2048, y); ctx.stroke();
+    }
+
+    // 中心地平线标记
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 512); ctx.lineTo(2048, 512); ctx.stroke();
+
+    // 场景标签
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    const rx = 640, ry = 400, rw = 768, rh = 140;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 56px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(c.label, 1024, 470);
+    ctx.font = '24px sans-serif';
+    ctx.fillStyle = '#ccc';
+    ctx.fillText('测试占位图 - 请替换为真实360全景图', 1024, 510);
+
+    // 热点指示箭头（在画面中画几个模拟热点位置）
+    ctx.fillStyle = 'rgba(255, 215, 0, 0.7)';
+    ctx.beginPath(); ctx.arc(1024, 480, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 107, 53, 0.8)';
+    ctx.beginPath(); ctx.arc(1024, 480, 12, 0, Math.PI * 2); ctx.fill();
+
+    // 下载区块
+    const block = document.createElement('div');
+    block.className = 'scene-block';
+
+    const link = document.createElement('a');
+    link.download = c.name + '.jpg';
+    link.href = canvas.toDataURL('image/jpeg', 0.85);
+    link.textContent = '⬇ 下载 ' + c.name + '.jpg (' + c.label + ')';
+    link.style.color = '#0066cc';
+    link.style.textDecoration = 'none';
+    link.style.fontWeight = 'bold';
+    block.appendChild(link);
+
+    const preview = document.createElement('div');
+    preview.className = 'preview';
+    preview.style.backgroundImage = 'url(' + canvas.toDataURL() + ')';
+    block.appendChild(preview);
+
+    container.appendChild(block);
+});
+</script>
+</body>
+</html>

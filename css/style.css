@@ -1,0 +1,500 @@
+/* ===== 全局重置 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* 隐藏A-Frame默认VR按钮 */
+.a-enter-vr-button {
+    display: none !important;
+}
+
+/* ===== 顶部标题栏 ===== */
+#topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+}
+
+.project-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+}
+
+.scene-label {
+    color: #ffd700;
+    font-size: 15px;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.35);
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+/* ===== 场景信息面板 ===== */
+#sceneInfoPanel {
+    position: fixed;
+    top: 60px;
+    right: 16px;
+    width: 280px;
+    background: rgba(20, 20, 30, 0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    color: #fff;
+    z-index: 1001;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#sceneInfoPanel.hidden {
+    transform: translateX(320px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.info-header span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#infoCloseBtn {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+#infoCloseBtn:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.info-body {
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* ===== 信息按钮 ===== */
+#infoBtn {
+    position: fixed;
+    top: 62px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(20, 20, 30, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#infoBtn:hover {
+    background: rgba(40, 40, 60, 0.9);
+    transform: scale(1.08);
+}
+
+/* ===== 返回首页按钮 ===== */
+#homeBtn {
+    position: fixed;
+    top: 62px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(20, 20, 30, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#homeBtn:hover {
+    background: rgba(40, 40, 60, 0.9);
+    transform: scale(1.08);
+}
+
+/* ===== 底部缩略图导航 ===== */
+#bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#thumbnailStrip {
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+    padding: 0 16px;
+    overflow-x: auto;
+    max-width: 95vw;
+}
+
+.thumb-item {
+    flex-shrink: 0;
+    width: 80px;
+    height: 56px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: all 0.25s ease;
+    position: relative;
+    background: rgba(30,30,40,0.8);
+}
+
+.thumb-item:hover {
+    border-color: rgba(255,255,255,0.6);
+    transform: translateY(-3px);
+}
+
+.thumb-item.active {
+    border-color: #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+.thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumb-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 10px;
+    text-align: center;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== 操作提示 ===== */
+#controlHint {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    color: #ddd;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    z-index: 1000;
+    transition: opacity 1s ease;
+    pointer-events: none;
+}
+
+/* ===== 场景切换过渡动画 ===== */
+#transitionOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+#transitionOverlay.active {
+    opacity: 1;
+}
+
+/* ===== 热点HTML文字标签 ===== */
+#hotspotLabelsContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.hotspot-html-label {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.5px;
+    margin-top: -8px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    .project-title {
+        font-size: 14px;
+    }
+    .scene-label {
+        font-size: 12px;
+        padding: 3px 10px;
+    }
+    .thumb-item {
+        width: 64px;
+        height: 44px;
+    }
+    #sceneInfoPanel {
+        width: 240px;
+    }
+    #controlHint {
+        font-size: 11px;
+    }
+    #routeMap {
+        width: 200px;
+        padding: 10px;
+    }
+    .route-map-title {
+        font-size: 11px;
+    }
+    .node-label {
+        font-size: 8px !important;
+    }
+}
+
+/* ===== 背景音乐按钮 ===== */
+#musicBtn {
+    position: fixed;
+    top: 62px;
+    left: 66px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(20, 20, 30, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#musicBtn:hover {
+    background: rgba(40, 40, 60, 0.9);
+    transform: scale(1.08);
+}
+
+#musicBtn.playing {
+    border-color: rgba(255, 215, 0, 0.5);
+    animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 2px 16px rgba(255, 215, 0, 0.3); }
+}
+
+/* ===== 路线导航小地图 ===== */
+#routeMap {
+    position: fixed;
+    bottom: 100px;
+    right: 16px;
+    width: 260px;
+    background: rgba(20, 20, 30, 0.82);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 16px 10px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.route-map-title {
+    color: #ffd700;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+#routeSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 路线连线 - 底层灰色 */
+.route-line-bg {
+    stroke: rgba(255,255,255,0.15);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* 路线连线 - 已走过高亮 */
+.route-line-active {
+    stroke: rgba(255, 215, 0, 0.0);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke 0.4s ease;
+}
+
+.route-line-active.visited {
+    stroke: rgba(255, 215, 0, 0.7);
+}
+
+/* 场景节点 */
+.route-node {
+    cursor: pointer;
+}
+
+.node-ring {
+    fill: rgba(255,255,255,0.1);
+    stroke: rgba(255,255,255,0.3);
+    stroke-width: 1.5;
+    transition: all 0.3s ease;
+}
+
+.node-dot {
+    fill: rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+
+.route-node:hover .node-ring {
+    stroke: rgba(255,255,255,0.6);
+    fill: rgba(255,255,255,0.15);
+}
+
+.route-node:hover .node-dot {
+    fill: rgba(255,255,255,0.7);
+}
+
+/* 当前场景节点高亮 */
+.route-node.current .node-ring {
+    fill: rgba(255, 215, 0, 0.25);
+    stroke: #ffd700;
+    stroke-width: 2;
+}
+
+.route-node.current .node-dot {
+    fill: #ffd700;
+}
+
+/* 已访问场景节点 */
+.route-node.visited .node-ring {
+    fill: rgba(255, 215, 0, 0.1);
+    stroke: rgba(255, 215, 0, 0.5);
+}
+
+.route-node.visited .node-dot {
+    fill: rgba(255, 215, 0, 0.6);
+}
+
+/* 场景名称标签 */
+.node-label {
+    fill: rgba(255,255,255,0.5);
+    font-size: 9px;
+    text-anchor: middle;
+    transition: fill 0.3s ease;
+}
+
+.route-node.current .node-label {
+    fill: #ffd700;
+    font-weight: bold;
+}
+
+.route-node.visited .node-label {
+    fill: rgba(255, 215, 0, 0.7);
+}
+
+/* 当前位置指示箭头 */
+.current-indicator {
+    fill: #ffd700;
+    transition: transform 0.4s ease;
+}
+
+.current-indicator.pulse {
+    animation: indicatorPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes indicatorPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

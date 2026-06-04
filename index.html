@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园360全景漫游</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== A-Frame 全景场景 ===== -->
+    <a-scene
+        id="panoScene"
+        vr-mode-ui="enabled: false"
+        loading-screen="enabled: true"
+        renderer="antialias: true"
+    >
+        <!-- 全景天空球 -->
+        <a-sky id="panoSky" src="" rotation="0 0 0"></a-sky>
+
+        <!-- 热点容器（由JS动态生成） -->
+        <a-entity id="hotspotContainer"></a-entity>
+
+        <!-- 相机 + 光标 -->
+        <a-entity id="cameraRig" position="0 0 0">
+            <a-camera id="playerCamera" look-controls="reverseMouseDrag: false" wasd-controls="enabled: false">
+                <a-cursor
+                    id="cursor"
+                    color="#fff"
+                    fuse="false"
+                    raycaster="objects: .hotspot"
+                ></a-cursor>
+            </a-camera>
+        </a-entity>
+    </a-scene>
+
+    <!-- ===== UI 覆盖层 ===== -->
+
+    <!-- 顶部标题栏 -->
+    <div id="topBar">
+        <div class="top-bar-left">
+            <span class="project-title">🏫 校园360°全景漫游</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="scene-label" id="sceneLabel">场景加载中...</span>
+        </div>
+    </div>
+
+    <!-- 场景信息面板 -->
+    <div id="sceneInfoPanel" class="hidden">
+        <div class="info-header">
+            <span id="infoTitle">场景名称</span>
+            <button id="infoCloseBtn" onclick="toggleSceneInfo()">✕</button>
+        </div>
+        <div class="info-body" id="infoBody">
+            场景描述信息
+        </div>
+    </div>
+
+    <!-- 场景信息按钮 -->
+    <button id="infoBtn" onclick="toggleSceneInfo()" title="场景介绍">ℹ️</button>
+
+    <!-- 返回首页按钮 -->
+    <button id="homeBtn" onclick="goToScene(0)" title="返回起始场景">🏠</button>
+
+    <!-- 背景音乐按钮 -->
+    <button id="musicBtn" onclick="toggleMusic()" title="背景音乐">🔇</button>
+
+    <!-- 路线导航小地图 -->
+    <div id="routeMap">
+        <div class="route-map-title">📍 漫游路线</div>
+        <svg id="routeSvg" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- 路线连线（底层灰色） -->
+            <line class="route-line-bg" x1="30" y1="60" x2="65" y2="60" />
+            <line class="route-line-bg" x1="75" y1="60" x2="110" y2="60" />
+            <line class="route-line-bg" x1="120" y1="60" x2="155" y2="60" />
+            <line class="route-line-bg" x1="165" y1="60" x2="200" y2="60" />
+
+            <!-- 路线连线（已走过的高亮） -->
+            <line class="route-line-active" id="routeLine0" x1="30" y1="60" x2="65" y2="60" />
+            <line class="route-line-active" id="routeLine1" x1="75" y1="60" x2="110" y2="60" />
+            <line class="route-line-active" id="routeLine2" x1="120" y1="60" x2="155" y2="60" />
+            <line class="route-line-active" id="routeLine3" x1="165" y1="60" x2="200" y2="60" />
+
+            <!-- 场景节点 -->
+            <g class="route-node" data-index="0" onclick="goToScene(0)">
+                <circle class="node-ring" cx="30" cy="60" r="12" />
+                <circle class="node-dot" cx="30" cy="60" r="7" />
+                <text class="node-label" x="30" y="40">行政楼</text>
+            </g>
+            <g class="route-node" data-index="1" onclick="goToScene(1)">
+                <circle class="node-ring" cx="75" cy="60" r="12" />
+                <circle class="node-dot" cx="75" cy="60" r="7" />
+                <text class="node-label" x="75" y="40">图书馆</text>
+            </g>
+            <g class="route-node" data-index="2" onclick="goToScene(2)">
+                <circle class="node-ring" cx="120" cy="60" r="12" />
+                <circle class="node-dot" cx="120" cy="60" r="7" />
+                <text class="node-label" x="120" y="40">综合楼</text>
+            </g>
+            <g class="route-node" data-index="3" onclick="goToScene(3)">
+                <circle class="node-ring" cx="165" cy="60" r="12" />
+                <circle class="node-dot" cx="165" cy="60" r="7" />
+                <text class="node-label" x="165" y="40">教学楼</text>
+            </g>
+            <g class="route-node" data-index="4" onclick="goToScene(4)">
+                <circle class="node-ring" cx="200" cy="60" r="12" />
+                <circle class="node-dot" cx="200" cy="60" r="7" />
+                <text class="node-label" x="200" y="40">三鉴湖</text>
+            </g>
+
+            <!-- 当前位置指示箭头 -->
+            <polygon class="current-indicator" id="currentIndicator" points="30,25 25,18 35,18" />
+        </svg>
+    </div>
+
+    <!-- 底部缩略图导航 -->
+    <div id="bottomNav">
+        <div id="thumbnailStrip"></div>
+    </div>
+
+    <!-- 操作提示 -->
+    <div id="controlHint">
+        <span>🖱️ 拖动旋转视角 · 点击热点切换场景 · 右下角查看路线</span>
+    </div>
+
+    <!-- 场景切换过渡动画 -->
+    <div id="transitionOverlay"></div>
+
+    <!-- 热点HTML文字标签容器 -->
+    <div id="hotspotLabelsContainer"></div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="assets/bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

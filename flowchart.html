@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>场景跳转流程图</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        .container {
+            padding: 40px 50px;
+        }
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 36px;
+            letter-spacing: 2px;
+        }
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .scene-box {
+            width: 120px;
+            height: 70px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+        .scene-box .tag {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+        .scene-box.start { background: linear-gradient(135deg, #43a047, #66bb6a); }
+        .scene-box.mid   { background: linear-gradient(135deg, #1e88e5, #42a5f5); }
+        .scene-box.end   { background: linear-gradient(135deg, #e53935, #ef5350); }
+
+        .arrow-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 60px;
+            position: relative;
+        }
+        .arrow-line {
+            width: 40px;
+            height: 2px;
+            background: #999;
+            position: relative;
+        }
+        .arrow-line.top { margin-bottom: 6px; }
+        .arrow-line.bottom { margin-top: 6px; }
+        .arrow-line::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+        .arrow-line.top::after {
+            right: -1px;
+            border-left: 7px solid #999;
+        }
+        .arrow-line.bottom::after {
+            left: -1px;
+            border-right: 7px solid #999;
+        }
+        .arrow-label {
+            font-size: 10px;
+            color: #888;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">场景跳转流程图</div>
+        <div class="flow">
+            <div class="scene-box start">
+                行政楼
+                <span class="tag">起点</span>
+            </div>
+            <div class="arrow-group">
+                <div class="arrow-line top"></div>
+                <div class="arrow-label">热点跳转</div>
+                <div class="arrow-line bottom"></div>
+            </div>
+            <div class="scene-box mid">
+                图书馆
+            </div>
+            <div class="arrow-group">
+                <div class="arrow-line top"></div>
+                <div class="arrow-label">热点跳转</div>
+                <div class="arrow-line bottom"></div>
+            </div>
+            <div class="scene-box mid">
+                综合楼
+            </div>
+            <div class="arrow-group">
+                <div class="arrow-line top"></div>
+                <div class="arrow-label">热点跳转</div>
+                <div class="arrow-line bottom"></div>
+            </div>
+            <div class="scene-box mid">
+                教学楼
+            </div>
+            <div class="arrow-group">
+                <div class="arrow-line top"></div>
+                <div class="arrow-label">热点跳转</div>
+                <div class="arrow-line bottom"></div>
+            </div>
+            <div class="scene-box end">
+                三鉴湖
+                <span class="tag">终点</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
